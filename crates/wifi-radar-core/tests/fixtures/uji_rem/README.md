@@ -1,26 +1,43 @@
 # UJI REM converted sample
 
-Public, redacted conversion of two reference points from the UJI
+Public, redacted conversion of reference points from the UJI
 radio-environment map (issue #75). The vendor zip and the raw
-capture tree are not in this repository.
+capture tree are not in this repository. A larger slice is still
+not a substitute for a private multi-node RF capture.
 
 ## What is here
 
-Ten `NodeObservation` JSON files plus `truth.json`.
+Forty `NodeObservation` JSON files plus `truth.json`.
 
-| Reference point | Emitter (x, y, z) m | Files | Shared clocks |
-|-----------------|---------------------|-------|---------------|
-| A1 | (0.85, 0.1, 0.0) | `a1_station_{1..5}.json` | wall `1700002000.0`, mono `30.0` |
-| H6 | (7.85, 5.1, 0.0) | `h6_station_{1..5}.json` | wall `1700002100.0`, mono `40.0` |
+| Reference point | Emitter (x, y, z) m | Files | Shared clocks | Source |
+|-----------------|---------------------|-------|---------------|--------|
+| A1 | (0.85, 0.1, 0.0) | `a1_station_{1..5}.json` | wall `1700002000.0`, mono `30.0` | Combined |
+| H6 | (7.85, 5.1, 0.0) | `h6_station_{1..5}.json` | wall `1700002100.0`, mono `40.0` | Combined |
+| E8 | (4.85, 7.1, 0.0) | `e8_station_{1..5}.json` | wall `1700002200.0`, mono `50.0` | Combined |
+| F5 | (5.85, 4.1, 0.0) | `f5_station_{1..5}.json` | wall `1700002300.0`, mono `60.0` | Combined |
+| J7 | (9.85, 6.1, 0.0) | `j7_station_{1..5}.json` | wall `1700002400.0`, mono `70.0` | Combined |
+| L8 | (11.85, 7.1, 0.0) | `l8_station_{1..5}.json` | wall `1700002500.0`, mono `80.0` | Combined |
+| M5 | (12.85, 4.1, 0.0) | `m5_station_{1..5}.json` | wall `1700002600.0`, mono `90.0` | Combined |
+| x8.85y4.1 | (8.85, 4.1, 0.0) | `x8.85y4.1_station_{1..5}.json` | wall `1700002700.0`, mono `100.0` | Combined_Eval |
 
-Each file is one station and one RSSI sample. A1 and H6 are the
-first data row of the combined CSV (`X,Y,RSSI_1..RSSI_5`), not a
-mean over the ~50 rows in the cell.
+Each file is one station and one RSSI sample: the first data row of
+that cell's CSV (`X,Y,RSSI_1..RSSI_5`), not a mean over the remaining
+rows.
 
-H6 follows the dataset grid: letter H is index 7 so
-`x = 0.85 + 7 = 7.85`, and row 6 is `y = 0.1 + 5 = 5.1`. Those
-coordinates match the first CSV row. Emitter `z` is `0` because
-the dataset labels are `(X, Y, 0, 0, 0)`.
+Grid names follow the dataset README. Letter A is index 0, so
+`x = 0.85 + index`, and row *n* is `y = 0.1 + (n - 1)`. H6 is
+letter H (index 7) and row 6. The same rule fixes E8, F5, J7, L8,
+and M5, and those coordinates match the first CSV row. Emitter `z`
+is `0` because the dataset labels are `(X, Y, 0, 0, 0)`.
+
+A1 sits outside the sniffer quadrilateral. The five added Combined
+cells sit inside it and span the office: E8 toward station-1
+(northwest), F5 toward station-4 (southwest), J7 one metre east of
+station-3 (center), L8 toward station-2 (northeast), and M5 toward
+station-5 (southeast). `x8.85y4.1` is the first row of
+`Processed_Data/Combined_Eval/x8.85y4.1.csv`. The measured Combined
+map has no I5 cell at (8.85, 4.1), so this point is an evaluation
+location, not another reference-grid name.
 
 ## Station poses
 
@@ -52,9 +69,9 @@ Bearing is omitted and `bearing_confidence` is 0. The label is
 
 `timestamp_wall` and `timestamp_mono` are synthetic. The CSV has
 no capture clock. The five files of one reference point share one
-pair so they fall inside the ±1 s fusion window. The two points
+pair so they fall inside the ±1 s fusion window. Successive points
 are 100 s apart so a concatenated load does not treat them as one
-epoch.
+epoch. The same placeholders are recorded in `ATTRIBUTION.md`.
 
 ## Not survey-grade
 
@@ -62,4 +79,6 @@ ESP32 probe RSSI is not laptop `iw` RSSI. The indoor log-distance
 model (`n = 3`, client RSSI-at-1 m = −35 dBm) is the wifi-radar
 default, not a fit to this office. A1 sits outside the sniffer
 convex hull, so a weighted centroid of node positions cannot land
-on the emitter. Expect metre-scale error. See `ATTRIBUTION.md`.
+on the emitter. Extra cells make the sample less of a single
+corner case. They do not turn this office into a private
+multi-node survey. Expect metre-scale error. See `ATTRIBUTION.md`.
