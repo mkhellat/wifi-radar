@@ -85,17 +85,21 @@ Public sample fixtures
 ----------------------
 
 ``crates/wifi-radar-core/tests/fixtures/uji_rem/`` is a redacted
-conversion of two reference points (A1 and H6, first CSV row only)
-from the UJI radio-environment map (Zenodo DOI
-10.5281/zenodo.7193602, CC-BY-4.0). It landed for issue #75 so a
-fusion test can replay a real indoor RSSI sample against
-``truth.json``. The numbers are not survey-grade: sniffer poses
-were transcribed from the floorplan, ``RSSI_i`` is assumed to be
-station *i*, and ESP32 RSSI is not ``iw``.
+conversion of UJI radio-environment map cells (Zenodo DOI
+10.5281/zenodo.7193602, CC-BY-4.0), first CSV row only. It started
+as A1 and H6 and now also includes Combined cells E8, F5, J7, L8,
+and M5, plus the Combined_Eval point ``x8.85y4.1``. It landed for
+issue #75 so a fusion test can replay a real indoor RSSI sample
+against ``truth.json``. The numbers are not survey-grade: sniffer
+poses were transcribed from the floorplan, ``RSSI_i`` is assumed
+to be station *i*, and ESP32 RSSI is not ``iw``.
 
-The vendor zip and the raw capture tree stay private. Do not commit
-them, and do not commit ``wifi-radar-captures/``, ``research_notes/``,
-or ``reports/``.
+A wider public sample is still not a substitute for a private
+multi-node RF capture. One office, one controlled emitter, no
+bearing, and a path-loss model that was not fit to these radios
+do not stand in for that dataset. The vendor zip and the raw
+capture tree stay private. Do not commit them, and do not commit
+``wifi-radar-captures/``, ``research_notes/``, or ``reports/``.
 
 Mirrors and landing path
 ------------------------
