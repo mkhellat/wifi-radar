@@ -2,7 +2,7 @@
   "source": "uji-rem",
   "doi": "10.5281/zenodo.7193602",
   "emitter_z_m": 0.0,
-  "note": "Emitter z follows the dataset label convention (X, Y, 0, 0, 0). Sniffer height is not in the CSV; node poses use z=1.0.",
+  "note": "Emitter z follows the dataset label convention (X, Y, 0, 0, 0). Sniffer height is not in the CSV; node poses use z=1.0. Each point is the first data row only. x8.85y4.1 is from Combined_Eval; the other ids are Combined reference cells.",
   "points": [
     {
       "id": "A1",
@@ -14,6 +14,42 @@
       "id": "H6",
       "x": 7.85,
       "y": 5.1,
+      "z": 0.0
+    },
+    {
+      "id": "E8",
+      "x": 4.85,
+      "y": 7.1,
+      "z": 0.0
+    },
+    {
+      "id": "F5",
+      "x": 5.85,
+      "y": 4.1,
+      "z": 0.0
+    },
+    {
+      "id": "J7",
+      "x": 9.85,
+      "y": 6.1,
+      "z": 0.0
+    },
+    {
+      "id": "L8",
+      "x": 11.85,
+      "y": 7.1,
+      "z": 0.0
+    },
+    {
+      "id": "M5",
+      "x": 12.85,
+      "y": 4.1,
+      "z": 0.0
+    },
+    {
+      "id": "x8.85y4.1",
+      "x": 8.85,
+      "y": 4.1,
       "z": 0.0
     }
   ]

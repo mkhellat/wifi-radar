@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "timestamp_wall": 1700002700.0,
+  "timestamp_mono": 100.0,
+  "device_observations": [
+    {
+      "mac": "aa:aa:aa:00:0e:01",
+      "kind": "client",
+      "rssi_dbm": -66.0,
+      "channel": 6,
+      "freq_mhz": 2437,
+      "bearing_confidence": 0.0,
+      "label": "uji-rem-emitter",
+      "vendor": ""
+    }
+  ],
+  "node_id": "station-4",
+  "node_pose": {
+    "x": 3.85,
+    "y": 3.1,
+    "z": 1.0,
+    "heading_deg": 0.0
+  }
+}
