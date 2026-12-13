@@ -81,6 +81,22 @@ Scope rules
 - **Never commit** local agent notes: ``CHECKPOINT.md``, ``CLAUDE.md``,
   ``.cursor/``, ``plans/``.
 
+Public sample fixtures
+----------------------
+
+``crates/wifi-radar-core/tests/fixtures/uji_rem/`` is a redacted
+conversion of two reference points (A1 and H6, first CSV row only)
+from the UJI radio-environment map (Zenodo DOI
+10.5281/zenodo.7193602, CC-BY-4.0). It landed for issue #75 so a
+fusion test can replay a real indoor RSSI sample against
+``truth.json``. The numbers are not survey-grade: sniffer poses
+were transcribed from the floorplan, ``RSSI_i`` is assumed to be
+station *i*, and ESP32 RSSI is not ``iw``.
+
+The vendor zip and the raw capture tree stay private. Do not commit
+them, and do not commit ``wifi-radar-captures/``, ``research_notes/``,
+or ``reports/``.
+
 Mirrors and landing path
 ------------------------
 
@@ -136,7 +152,12 @@ The canonical text is ``LICENSES/GPL-3.0-or-later.txt``. The root
 scans that path still finds a license. ``REUSE.toml`` (closest
 precedence) annotates sources, docs, crates, tests, and build files.
 Rust files under ``crates/`` and Python modules under
-``src/wifi_radar`` repeat the grant in SPDX headers.
+``src/wifi_radar`` repeat the grant in SPDX headers. The UJI REM
+JSON sample under ``crates/wifi-radar-core/tests/fixtures/uji_rem/``
+is derived data under CC-BY-4.0 (see ``ATTRIBUTION.md`` there and
+the matching ``REUSE.toml`` annotation). Those files are not
+relicensed as GPL. The conversion notes beside them stay
+``GPL-3.0-or-later``.
 
 GitHub's license API reports ``GPL-3.0`` for that GPLv3 document.
 It may keep doing so. Cargo, ``pyproject.toml``, and ``reuse lint``
