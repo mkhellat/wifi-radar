@@ -25,3 +25,12 @@ path = [
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 wifi-radar contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Derived UJI REM sample. Closest path wins over crates/** so these
+# JSON files stay CC-BY-4.0. README.md and ATTRIBUTION.md in that
+# directory stay under the GPL annotation above.
+[[annotations]]
+path = "crates/wifi-radar-core/tests/fixtures/uji_rem/*.json"
+precedence = "closest"
+SPDX-FileCopyrightText = "2022 Tomáš Bravenec, Michael Gould, Tomáš Frýza, and Joaquín Torres-Sospedra"
+SPDX-License-Identifier = "CC-BY-4.0"
